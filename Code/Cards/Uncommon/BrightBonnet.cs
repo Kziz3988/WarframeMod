@@ -13,17 +13,19 @@ namespace WarframeMod.Code.Cards.Uncommon;
 public class BrightBonnet() : WarframeModCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Sprodling>(),
+        HoverTipFactory.FromCard<Sprodling>(IsUpgraded),
         HoverTipFactory.ForEnergy(this)
     ];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<BrightBonnetPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Cards.BaseValue, base.Owner.Creature, this);
-    }
-
-    protected override void OnUpgrade()
-    {
-        AddKeyword(CardKeyword.Innate);
+        if (IsUpgraded)
+        {
+            await PowerCmd.Apply<BrightBonnetUpgradedPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Cards.BaseValue, base.Owner.Creature, this);
+        }
+        else
+        {
+            await PowerCmd.Apply<BrightBonnetPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Cards.BaseValue, base.Owner.Creature, this);
+        }
     }
 }

@@ -36,7 +36,7 @@ public sealed class SporesPower : WarframeModPower
         locString.Add("Amount", base.Amount);
         locString.Add("Increment", Increment);
         locString.Add("OwnerName", base.Owner.Name);
-        locString.Add("OnPlayer", LocalContext.IsMe(base.Owner));
+        locString.Add("OwnerIsMe", LocalContext.IsMe(base.Owner));
 		DynamicVars.AddTo(locString);
 		stringBuilder.Append(locString.GetFormattedText());
 		return new HoverTip(this, stringBuilder.ToString(), true);

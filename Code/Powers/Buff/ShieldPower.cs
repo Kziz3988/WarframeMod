@@ -158,13 +158,13 @@ public sealed class ShieldPower : WarframeModPower
         locString.Add("NormalShield", NormalShield);
         locString.Add("OverShield", OverShield);
         locString.Add("OwnerName", base.Owner.Name);
-        locString.Add("OnPlayer", LocalContext.IsMe(base.Owner));
+        locString.Add("OwnerIsMe", LocalContext.IsMe(base.Owner));
 		DynamicVars.AddTo(locString);
 		stringBuilder.Append(locString.GetFormattedText());
 		return new HoverTip(this, stringBuilder.ToString(), true);
 	}
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target!= base.Owner || TotalShield <= 0 || props.HasFlag(ValueProp.Unblockable))
         {

@@ -16,7 +16,7 @@ using WarframeMod.Code.Powers.Buff;
 
 namespace WarframeMod.Code.Cards.Rare;
 
-public class Silence() : WarframeModCard(1, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
+public class Silence() : WarframeModCard(2, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         StunIntent.GetStaticHoverTip()
@@ -39,24 +39,25 @@ public class Silence() : WarframeModCard(1, CardType.Skill, CardRarity.Rare, Tar
 		var powersToIncrement = target.Powers
 			.Where(p => p.StackType == PowerStackType.Counter && p.IsTheLessTheBetter() && ((p.Type == PowerType.Buff && p.Amount > 0) || (p.Type == PowerType.Debuff && p.Amount < 0)))
 			.ToList();
-		
+
+		int decrement = base.DynamicVars["Decrement"].IntValue;
 		foreach (PowerModel power in powersToDecrement)
 		{
-			await PowerCmd.ModifyAmount(choiceContext, power, -base.DynamicVars["Decrement"].BaseValue, target, this);
+			await PowerCmd.ModifyAmount(choiceContext, power, -decrement, target, this);
 		}
 		foreach (PowerModel power in powersToIncrement)
 		{
-			await PowerCmd.ModifyAmount(choiceContext, power, base.DynamicVars["Decrement"].BaseValue, target, this);
+			await PowerCmd.ModifyAmount(choiceContext, power, decrement, target, this);
 		}
 		ShieldPower? shield = target.GetPower<ShieldPower>();
 		if (shield != null)
 		{
-			await ShieldPower.ApplyShield(target, -1, -1, -1, base.Owner.Creature, this);
+			await ShieldPower.ApplyShield(target, -decrement, -decrement, -decrement, base.Owner.Creature, this);
 		}
     }
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        base.DynamicVars["Decrement"].UpgradeValueBy(1m);
     }
 }

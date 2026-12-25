@@ -50,7 +50,7 @@ public sealed class ToxicPower : WarframeModPower
 		{
 			int num = damageResultsByCreature[target].Count((DamageResult r) => r.UnblockedDamage > 0);
 			flag = flag || num > 0;
-			await PowerCmd.Apply<PoisonPower>(new ThrowingPlayerChoiceContext(), target, num, base.Owner, null);
+			await PowerCmd.Apply<PoisonPower>(choiceContext, target, num, base.Owner, null);
 		}
 		if (flag)
 		{

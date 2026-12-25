@@ -28,14 +28,15 @@ public class Molt() : WarframeModCard(2, CardType.Skill, CardRarity.Uncommon, Ta
 		var powersToIncrement = self.Powers
 			.Where(p => p.StackType == PowerStackType.Counter && p.IsTheMoreTheBetter() && ((p.Type == PowerType.Debuff && p.Amount > 0) || (p.Type == PowerType.Buff && p.Amount < 0)))
 			.ToList();
-		
+
+		int decrement = base.DynamicVars["Decrement"].IntValue;
 		foreach (PowerModel power in powersToDecrement)
 		{
-			await PowerCmd.ModifyAmount(choiceContext, power, -base.DynamicVars["Decrement"].BaseValue, self, this);
+			await PowerCmd.ModifyAmount(choiceContext, power, -decrement, self, this);
 		}
 		foreach (PowerModel power in powersToIncrement)
 		{
-			await PowerCmd.ModifyAmount(choiceContext, power, base.DynamicVars["Decrement"].BaseValue, self, this);
+			await PowerCmd.ModifyAmount(choiceContext, power, decrement, self, this);
 		}
 
         await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.BaseValue, base.Owner);

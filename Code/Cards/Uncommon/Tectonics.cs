@@ -19,7 +19,7 @@ public class Tectonics() : WarframeModCard(2, CardType.Skill, CardRarity.Uncommo
     ];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(11m, ValueProp.Move),
-        new PowerVar<TectonicsPower>(1m)
+        new PowerVar<TectonicsPower>(2m)
     ];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

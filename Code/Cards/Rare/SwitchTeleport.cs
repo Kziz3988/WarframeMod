@@ -20,6 +20,6 @@ public class SwitchTeleport() : WarframeModCard(1, CardType.Power, CardRarity.Ra
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        base.EnergyCost.UpgradeBy(-1);
     }
 }

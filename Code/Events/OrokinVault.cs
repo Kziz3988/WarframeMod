@@ -23,21 +23,21 @@ public sealed class OrokinVault : CustomEventModel
     
     public override ActModel[] Acts => ModelDb.Acts.Where(a => a.Index == 2).ToArray();
 
-	private static EnchantmentModel[] AttackEnchantments =>
+	public static EnchantmentModel[] AttackEnchantments =>
 	[
 		ModelDb.Enchantment<BlindRage>(),
         ModelDb.Enchantment<HeavyCaliber>(),
         ModelDb.Enchantment<Overextended>()
     ];
 
-    private static EnchantmentModel[] SkillEnchantments =>
+    public static EnchantmentModel[] SkillEnchantments =>
 	[
 		ModelDb.Enchantment<DepletedReload>(),
         ModelDb.Enchantment<NarrowMinded>(),
         ModelDb.Enchantment<TaintedMag>()
     ];
 
-    private EnchantmentModel[] GetValidEnchantments(EnchantmentModel[] pool, Player player)
+    private static EnchantmentModel[] GetValidEnchantments(EnchantmentModel[] pool, Player player)
     {
         return pool.Where(e => player.Deck.Cards.Any(c => e.CanEnchant(c))).ToArray();
     }

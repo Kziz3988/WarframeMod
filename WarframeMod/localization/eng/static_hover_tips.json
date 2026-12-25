@@ -1,6 +1,10 @@
 {
+    "WARFRAMEMOD-COMBINATION_RULE.title": "Combination Rule",
+    "WARFRAMEMOD-COMBINATION_RULE.description": "[gold]Cold[/gold]+[gold]Heat[/gold]=[gold]Blast[/gold]\n[gold]Electricity[/gold]+[gold]Poison[/gold]=[gold]Corrosive[/gold]\n[gold]Heat[/gold]+[gold]Poison[/gold]=[gold]Gas[/gold]\n[gold]Cold[/gold]+[gold]Electricity[/gold]=[gold]Magnetic[/gold]\n[gold]Electricity[/gold]+[gold]Heat[/gold]=[gold]Radiation[/gold]\n[gold]Cold[/gold]+[gold]Poison[/gold]=[gold]Viral[/gold]",
     "WARFRAMEMOD-ELEMENT.title": "Element",
     "WARFRAMEMOD-ELEMENT.description": "[gold]Cold[/gold], [gold]Electricity[/gold], [gold]Heat[/gold], and [gold]Poison[/gold].",
+    "WARFRAMEMOD-SECONDARY_ELEMENT.title": "Secondary Element",
+    "WARFRAMEMOD-SECONDARY_ELEMENT.description": "[gold]Blast[/gold], [gold]Corrosive[/gold], [gold]Gas[/gold], [gold]Magnetic[/gold], [gold]Radiation[/gold] and [gold]Viral[/gold].",
     "WARFRAMEMOD-VOID_RELIC.title": "Void Relic",
     "WARFRAMEMOD-VOID_RELIC.description": "Kill a certain amount of non-minion enemies to obtain a reward at the end of combat.",
     "WARFRAMEMOD-WARFRAME.title": "Warframe",

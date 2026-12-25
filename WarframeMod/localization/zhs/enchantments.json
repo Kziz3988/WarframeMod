@@ -11,6 +11,9 @@
     "WARFRAMEMOD-HEAVY_CALIBER.description": "这张牌额外造成[blue]{Increment}%[/blue]伤害。这张牌的目标变为随机敌人。",
     "WARFRAMEMOD-HEAVY_CALIBER.extraCardText": "这张牌的目标变为随机敌人。",
 
+    "WARFRAMEMOD-LEGENDARY.title": "传说",
+    "WARFRAMEMOD-LEGENDARY.description": "这张牌的最大[gold]升级[/gold]次数增加[blue]{Increment}[/blue]。",
+    
     "WARFRAMEMOD-NARROW_MINDED.title": "心志偏狭",
     "WARFRAMEMOD-NARROW_MINDED.description": "当你打出这张牌时，获得{Energy:energyIcons()}。这张牌获得[gold]消耗[/gold]。",
     "WARFRAMEMOD-NARROW_MINDED.extraCardText": "获得{Energy:energyIcons()}。",

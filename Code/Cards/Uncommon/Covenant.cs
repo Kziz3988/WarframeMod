@@ -21,7 +21,7 @@ public class Covenant() : WarframeModCard(1, CardType.Skill, CardRarity.Uncommon
         IEnumerable<Creature> players = from c in base.CombatState.GetTeammatesOf(base.Owner.Creature)
 			where c != null && c.IsAlive && c.IsPlayer && c != base.Owner.Creature
 			select c;
-		await PowerCmd.Apply<CovenantPower>(new ThrowingPlayerChoiceContext(), players, base.DynamicVars["CovenantPower"].BaseValue, base.Owner.Creature, this);
+		await PowerCmd.Apply<CovenantPower>(choiceContext, players, base.DynamicVars["CovenantPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

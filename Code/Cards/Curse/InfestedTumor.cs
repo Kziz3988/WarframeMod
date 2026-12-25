@@ -14,7 +14,10 @@ public class InfestedTumor() : WarframeModCard(1, CardType.Curse, CardRarity.Cur
     public override bool CanBeGeneratedInCombat => false;
 	public override int MaxUpgradeLevel => 0;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Exhaust,
+        CardKeyword.Eternal
+    ];
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {

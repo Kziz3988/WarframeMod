@@ -9,18 +9,21 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using WarframeMod.Code.Powers.Buff;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace WarframeMod.Code.Cards.Token;
 
 [Pool(typeof(TokenCardPool))]
 public class Sprodling() : WarframeModCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.ForEnergy(this)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.ForEnergy(this),
+        HoverTipFactory.FromPower<StrengthPower>()
+    ];
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new EnergyVar(1),
-        new PowerVar<SprodlingPower>(1m),
-        new DynamicVar("CardsAmount", 5m)
+        new PowerVar<StrengthPower>(1m),
+        new DynamicVar("CardsAmount", 3m)
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -45,12 +48,11 @@ public class Sprodling() : WarframeModCard(0, CardType.Skill, CardRarity.Token, 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PlayerCmd.GainEnergy(base.DynamicVars.Energy.BaseValue, base.Owner);
-        await PowerCmd.Apply<SprodlingPower>(choiceContext, base.Owner.Creature, base.DynamicVars["SprodlingPower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["SprodlingPower"].UpgradeValueBy(1m);
-        base.DynamicVars["CardsAmount"].UpgradeValueBy(3m);
+        base.DynamicVars["CardsAmount"].UpgradeValueBy(2m);
     }
 }

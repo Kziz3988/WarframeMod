@@ -27,7 +27,7 @@ public partial class ElectricityPower : WarframeModPower
 		{
 			return;
 		}
-		await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), base.Owner, base.Amount, ValueProp.Unpowered, null, null);
+		await CreatureCmd.Damage(choiceContext, base.Owner, base.Amount, ValueProp.Unpowered, null, null);
 		if (base.Owner.IsAlive)
 		{
 			await PowerCmd.Decrement(this);

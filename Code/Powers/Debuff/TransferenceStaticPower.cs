@@ -21,6 +21,6 @@ public partial class TransferenceStaticPower : WarframeModPower
 			return;
 		}
         Flash();
-        await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), base.Owner, base.Amount, null);
+        await CreatureCmd.LoseMaxHp(choiceContext, base.Owner, base.Amount, null);
     }
 }

@@ -14,6 +14,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 using WarframeMod.Code.Cards;
 using WarframeMod.Code.Character;
 using WarframeMod.Code.Extensions;
+using WarframeMod.Code.Powers;
 
 namespace WarframeMod.Code.Relics.Uncommon;
 

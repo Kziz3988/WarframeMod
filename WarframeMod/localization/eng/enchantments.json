@@ -11,6 +11,9 @@
     "WARFRAMEMOD-HEAVY_CALIBER.description": "This card deals an additional [blue]{Increment}%[/blue] damage. This card targets a random enemy.",
     "WARFRAMEMOD-HEAVY_CALIBER.extraCardText": "This card targets a random enemy.",
 
+    "WARFRAMEMOD-LEGENDARY.title": "Legendary",
+    "WARFRAMEMOD-LEGENDARY.description": "The max [gold]Upgrade[/gold] level of this card increases by [blue]{Increment}[/blue].",
+    
     "WARFRAMEMOD-NARROW_MINDED.title": "Narrow Minded",
     "WARFRAMEMOD-NARROW_MINDED.description": "When you play this card, gain {Energy:energyIcons()}. This card has [gold]Exhaust[/gold].",
     "WARFRAMEMOD-NARROW_MINDED.extraCardText": "Gain {Energy:energyIcons()}.",

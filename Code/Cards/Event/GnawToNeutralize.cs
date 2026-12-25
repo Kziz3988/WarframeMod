@@ -15,6 +15,7 @@ namespace WarframeMod.Code.Cards.Event;
 [Pool(typeof(EventCardPool))]
 public class GnawToNeutralize() : WarframeModCard(0, CardType.Skill, CardRarity.Event, TargetType.AnyEnemy)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>()];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(3m)];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

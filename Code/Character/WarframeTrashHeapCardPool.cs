@@ -23,13 +23,13 @@ public class WarframeTrashHeapCardPool : CustomCardPoolModel
     protected override CardModel[] GenerateAllCards()
     {
         return [
+            ModelDb.Card<CelestialTwin>(),
             ModelDb.Card<CollectiveCurse>(),
             ModelDb.Card<Crystallize>(),
             ModelDb.Card<FinalStand>(),
+            ModelDb.Card<Landslide>(),
             ModelDb.Card<MachRush>(),
             ModelDb.Card<Merulina>(),
-            ModelDb.Card<SereneStorm>(),
-            ModelDb.Card<Spores>(),
             ModelDb.Card<Thurible>(),
             ModelDb.Card<WyrdScythes>(),
         ];

@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using WarframeMod.Code.Extensions;
+using WarframeMod.Code.Powers;
 
 namespace WarframeMod.Code.Cards.Uncommon;
 

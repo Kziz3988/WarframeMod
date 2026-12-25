@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using WarframeMod.Code.Powers;
 using WarframeMod.Code.Powers.Buff;
 
 namespace WarframeMod.Code.Extensions;
@@ -84,6 +86,18 @@ public static class PowerModelExtensions
 
     public static bool IsElement(this PowerModel power)
     {
-        return ElementData.PowerTypeMap.ContainsValue(power.GetType());
+        return ElementData.HoverTips.ContainsKey(power.GetType());
+    }
+
+    /// <summary>
+    /// Should use this only for getting hover tips of Elements.
+    /// </summary>
+    public static IEnumerable<IHoverTip> GetHoverTips(this PowerModel power)
+    {
+        if (power.IsElement())
+        {
+            return ElementData.HoverTips[power.GetType()];
+        }
+        return [WarframeModPower.GetHoverTip(power.GetType())];
     }
 }

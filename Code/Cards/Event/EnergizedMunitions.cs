@@ -12,7 +12,7 @@ using WarframeMod.Code.Powers.Buff;
 namespace WarframeMod.Code.Cards.Event;
 
 [Pool(typeof(EventCardPool))]
-public class EnergizedMunitions() : WarframeModCard(1, CardType.Skill, CardRarity.Event, TargetType.Self)
+public class EnergizedMunitions() : WarframeModCard(2, CardType.Skill, CardRarity.Event, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.ForEnergy(this)
@@ -22,6 +22,10 @@ public class EnergizedMunitions() : WarframeModCard(1, CardType.Skill, CardRarit
         new EnergyVar(1)
     ];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Exhaust
+    ];
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
 		await PowerCmd.Apply<EnergizedMunitionsPower>(choiceContext, base.Owner.Creature, base.DynamicVars.Energy.BaseValue, base.Owner.Creature, this);
@@ -29,6 +33,6 @@ public class EnergizedMunitions() : WarframeModCard(1, CardType.Skill, CardRarit
 
     protected override void OnUpgrade()
     {
-        base.AddKeyword(CardKeyword.Retain);
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }

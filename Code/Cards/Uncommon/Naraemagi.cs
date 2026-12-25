@@ -23,9 +23,11 @@ public class Naraemagi() : WarframeModCard(1, CardType.Skill, CardRarity.Uncommo
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(0),
-        new CalculationExtraVar(1m),
+        new CalculationExtraVar(2m),
         new CalculatedVar("TotalShield").WithMultiplier((CardModel card, Creature? _) => CountColdStacks(card.Owner.Creature))
     ];
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
 
     private static int CountColdStacks(Creature? creature)
     {
@@ -61,6 +63,6 @@ public class Naraemagi() : WarframeModCard(1, CardType.Skill, CardRarity.Uncommo
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        base.EnergyCost.UpgradeBy(-1);
     }
 }

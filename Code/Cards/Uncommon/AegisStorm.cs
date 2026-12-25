@@ -27,7 +27,7 @@ public class AegisStorm() : WarframeModCard(0, CardType.Attack, CardRarity.Uncom
     
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<NewSoarPower>(new ThrowingPlayerChoiceContext(), base.Owner.Creature, base.DynamicVars["NewSoarPower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<NewSoarPower>(choiceContext, base.Owner.Creature, base.DynamicVars["NewSoarPower"].BaseValue, base.Owner.Creature, this);
         ShieldPower? shield = base.Owner.Creature.GetPower<ShieldPower>();
         if (shield == null)
         {

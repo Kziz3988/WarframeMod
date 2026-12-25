@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -30,6 +31,7 @@ public sealed class DesecratePower : WarframeModPower
         locString.Add("Amount", base.Amount);
 		locString.Add("ExtraAward", ExtraAward);
 		locString.Add("OwnerName", base.Owner.Name);
+		locString.Add("OwnerIsMe", LocalContext.IsMe(base.Owner));
 		DynamicVars.AddTo(locString);
 		stringBuilder.Append(locString.GetFormattedText());
 		return new HoverTip(this, stringBuilder.ToString(), true);

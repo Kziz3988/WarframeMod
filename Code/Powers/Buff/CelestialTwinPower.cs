@@ -14,10 +14,7 @@ namespace WarframeMod.Code.Powers.Buff;
 
 public sealed class CelestialTwinPower : WarframeModPower
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.ForEnergy(this),
-        HoverTipFactory.FromKeyword(CardKeyword.Exhaust)
-    ];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.ForEnergy(this)];
 	public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
@@ -27,28 +24,25 @@ public sealed class CelestialTwinPower : WarframeModPower
         ArgumentNullException.ThrowIfNull(base.Owner.Player, "base.Owner.Player");
         if (cardPlay.Player.Creature == base.Owner && cardPlay.Card.EnergyCost.GetAmountToSpend() >= base.Amount)
         {
-            if (cardPlay.Card.Type == CardType.Attack)
+            CardType cardType = CardType.None;
+            switch (cardPlay.Card.Type)
             {
-                CardModel? card = PileType.Draw.GetPile(base.Owner.Player).Cards
-                    .Where((CardModel c) => c.Type == CardType.Skill && !c.Keywords.Contains(CardKeyword.Unplayable)).ToList()
-                    .StableShuffle(base.Owner.Player.RunState.Rng.Shuffle)
-                    .FirstOrDefault();
-                if (card != null)
-                {
-                    await CardCmd.AutoPlay(context, card, null);
-                    await CardCmd.Exhaust(context, card, false, true);
-                }
+                case CardType.Attack:
+                    cardType = CardType.Skill;
+                    break;
+                case CardType.Skill:
+                    cardType = CardType.Attack;
+                    break;
             }
-            else if (cardPlay.Card.Type == CardType.Skill)
+            if (cardType != CardType.None)
             {
                 CardModel? card = PileType.Draw.GetPile(base.Owner.Player).Cards
-                    .Where((CardModel c) => c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable)).ToList()
+                    .Where(c => c.Type == cardType && !c.Keywords.Contains(CardKeyword.Unplayable)).ToList()
                     .StableShuffle(base.Owner.Player.RunState.Rng.Shuffle)
                     .FirstOrDefault();
                 if (card != null)
                 {
                     await CardCmd.AutoPlay(context, card, null);
-                    await CardCmd.Exhaust(context, card, false, true);
                 }
             }
         }

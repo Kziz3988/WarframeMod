@@ -9,9 +9,9 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using WarframeMod.Code.Character;
+using WarframeMod.Code.Powers.Debuff;
 
 namespace WarframeMod.Code.Cards.Event;
 
@@ -21,12 +21,12 @@ public class WyrdScythes() : WarframeModCard(2, CardType.Attack, CardRarity.Even
     public override CardPoolModel VisualCardPool => ModelDb.CardPool<WarframeModCardPool>();
     
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<VulnerablePower>()
+        HoverTipFactory.FromPower<ViralPower>()
 	];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [
-		new DamageVar(5m, ValueProp.Move),
-        new RepeatVar(2),
-        new PowerVar<VulnerablePower>(1m)
+		new DamageVar(3m, ValueProp.Move),
+        new RepeatVar(4),
+        new PowerVar<ViralPower>(1m)
 	];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -41,12 +41,12 @@ public class WyrdScythes() : WarframeModCard(2, CardType.Attack, CardRarity.Even
             await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(enemy)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
-            await PowerCmd.Apply<VulnerablePower>(choiceContext, enemy, base.DynamicVars.Vulnerable.BaseValue, base.Owner.Creature, this);
+            await PowerCmd.Apply<ViralPower>(choiceContext, enemy, base.DynamicVars["ViralPower"].BaseValue, base.Owner.Creature, this);
 		}
     }
 
     protected override void OnUpgrade()
     {
-		base.DynamicVars.Damage.UpgradeValueBy(2m);
+		base.DynamicVars.Repeat.UpgradeValueBy(1m);
     }
 }

@@ -25,6 +25,6 @@ public class BloodlettingRite() : WarframeModCard(1, CardType.Power, CardRarity.
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        base.EnergyCost.UpgradeBy(-1);
     }
 }

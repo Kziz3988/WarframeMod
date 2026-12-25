@@ -1,6 +1,10 @@
 {
+    "WARFRAMEMOD-COMBINATION_RULE.title": "复合规则",
+    "WARFRAMEMOD-COMBINATION_RULE.description": "[gold]冰冻[/gold]+[gold]火焰[/gold]=[gold]爆炸[/gold]\n[gold]电击[/gold]+[gold]中毒[/gold]=[gold]腐蚀[/gold]\n[gold]火焰[/gold]+[gold]中毒[/gold]=[gold]毒气[/gold]\n[gold]冰冻[/gold]+[gold]电击[/gold]=[gold]磁力[/gold]\n[gold]电击[/gold]+[gold]火焰[/gold]=[gold]辐射[/gold]\n[gold]冰冻[/gold]+[gold]中毒[/gold]=[gold]病毒[/gold]",
     "WARFRAMEMOD-ELEMENT.title": "元素",
     "WARFRAMEMOD-ELEMENT.description": "[gold]冰冻[/gold]，[gold]电击[/gold]，[gold]火焰[/gold]和[gold]中毒[/gold]。",
+    "WARFRAMEMOD-SECONDARY_ELEMENT.title": "复合元素",
+    "WARFRAMEMOD-SECONDARY_ELEMENT.description": "[gold]爆炸[/gold]，[gold]腐蚀[/gold]，[gold]毒气[/gold]，[gold]磁力[/gold]，[gold]辐射[/gold]和[gold]病毒[/gold]。",
     "WARFRAMEMOD-VOID_RELIC.title": "虚空遗物",
     "WARFRAMEMOD-VOID_RELIC.description": "杀死一定量的非爪牙敌人后，在战斗结束时获得奖励。",
     "WARFRAMEMOD-WARFRAME.title": "战甲",

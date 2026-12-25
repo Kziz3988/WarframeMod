@@ -8,6 +8,8 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -25,6 +27,7 @@ using WarframeMod.Code.Character;
 using WarframeMod.Code.Extensions;
 using WarframeMod.Code.Powers;
 using WarframeMod.Code.Powers.Debuff;
+using WarframeMod.Code.RestSite;
 
 namespace WarframeMod.Code.Cards.Event;
 
@@ -34,7 +37,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
     private int _isUnveiled = -1;
     private int _damage;
     private int _repeat;
-    private int _isTargettingAllEnemies;
+    private int _isTargetingAllEnemies;
     private int _draw;
     private int _add;
     private int _heal;
@@ -99,17 +102,17 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
     }
 
     [SavedProperty]
-    public int IsTargettingAllEnemies
+    public int IsTargetingAllEnemies
     {
         get
 		{
-			return _isTargettingAllEnemies;
+			return _isTargetingAllEnemies;
 		}
 		set
 		{
 			AssertMutable();
-			_isTargettingAllEnemies = value;
-            base.DynamicVars["IsTargettingAllEnemies"].BaseValue = _isTargettingAllEnemies;
+			_isTargetingAllEnemies = value;
+            base.DynamicVars["IsTargetingAllEnemies"].BaseValue = _isTargetingAllEnemies;
 		}
     }
 
@@ -384,7 +387,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
         new DynamicVar("IsUnveiled", IsUnveiled),
         new DamageVar(Damage, ValueProp.Move),
         new RepeatVar(Repeat),
-        new DynamicVar("IsTargettingAllEnemies", IsTargettingAllEnemies),
+        new DynamicVar("IsTargetingAllEnemies", IsTargetingAllEnemies),
         new CardsVar("Draw", Draw),
         new CardsVar("Add", Add),
         new HealVar(Heal),
@@ -437,7 +440,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
 	{
 		get
 		{
-			return IsRivenTargettingAllEnemies ? TargetType.AllEnemies : TargetType.AnyEnemy;
+			return IsRivenTargetingAllEnemies ? TargetType.AllEnemies : TargetType.AnyEnemy;
 		}
 	}
 
@@ -447,7 +450,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
     public override CardPoolModel VisualCardPool => ModelDb.CardPool<RivenCardPool>();
 
     private bool IsRivenUnveiled => base.DynamicVars["IsUnveiled"].BaseValue == 0;
-    private bool IsRivenTargettingAllEnemies => base.DynamicVars["IsTargettingAllEnemies"].BaseValue > 0;
+    private bool IsRivenTargetingAllEnemies => base.DynamicVars["IsTargetingAllEnemies"].BaseValue > 0;
     private bool HasRepeat => base.DynamicVars.Repeat.BaseValue > 1;
     private bool HasDraw => base.DynamicVars["Draw"].BaseValue > 0;
     private bool HasAdd => base.DynamicVars["Add"].BaseValue > 0;
@@ -496,7 +499,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
     {
         description.Add("IsUnveiled", IsRivenUnveiled);
         description.Add("HasRepeat", HasRepeat);
-        description.Add("IsTargettingAllEnemies", IsRivenTargettingAllEnemies);
+        description.Add("IsTargetingAllEnemies", IsRivenTargetingAllEnemies);
         description.Add("HasDraw", HasDraw);
         description.Add("HasAdd", HasAdd);
         description.Add("HasHeal", HasHeal);
@@ -509,7 +512,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
     {
         {"Damage", (8m, 1m, 2.5m)},
         {"Repeat", (2m, 2m, 0.5m)},
-        {"IsTargettingAllEnemies", (1m, 1m, 0m)},
+        {"IsTargetingAllEnemies", (1m, 1m, 0m)},
         {"Draw", (2m, 1m, 1m)},
         {"Add", (2m, 1m, 1m)},
         {"Heal", (2m, 1m, 0.5m)},
@@ -545,7 +548,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
         {"3+1", (3, 1)}
     };
 
-    private static List<string> AddtionalDamages => ["Repeat", "IsTargettingAllEnemies"];
+    private static List<string> AddtionalDamages => ["Repeat", "IsTargetingAllEnemies"];
 
     private static List<string> Hp => ["Heal"];
 
@@ -639,7 +642,7 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!IsRivenTargettingAllEnemies)
+        if (!IsRivenTargetingAllEnemies)
         {
             ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
             
@@ -739,4 +742,14 @@ public class Riven() : WarframeModCard(1, CardType.Attack, CardRarity.Event, Tar
     {
         base.RemoveKeyword(CardKeyword.Exhaust);
     }
+
+    public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
+	{
+		if (player != base.Owner || options.Any(i => i is CycleRestSiteOption))
+		{
+			return false;
+		}
+		options.Add(new CycleRestSiteOption(player));
+		return true;
+	}
 }

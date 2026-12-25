@@ -1,4 +1,7 @@
 {
+    "OPTION_WARFRAMEMOD-CYCLE.name": "Cycle",
+    "OPTION_WARFRAMEMOD-CYCLE.description": "Lose [red]{Damage}[/red] HP. Select a [gold]Riven[/gold] in your [gold]Deck[/gold], regenerate the attributes of it.",
+    "OPTION_WARFRAMEMOD-CYCLE.descriptionDisabled": "[red]You need at least [blue]1[/blue] [gold]Riven[/gold] in your [gold]Deck[/gold].[/red]",
     "OPTION_WARFRAMEMOD-INCUBATE.name": "Incubate",
     "OPTION_WARFRAMEMOD-INCUBATE.description": "Hatch your [green]Kubrow Egg[/green]."
 }

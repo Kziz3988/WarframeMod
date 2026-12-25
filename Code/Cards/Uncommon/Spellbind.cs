@@ -34,13 +34,14 @@ public class Spellbind() : WarframeModCard(2, CardType.Skill, CardRarity.Uncommo
                 .Where(p => p.StackType == PowerStackType.Counter && p.IsTheMoreTheBetter() && ((p.Type == PowerType.Debuff && p.Amount > 0) || (p.Type == PowerType.Buff && p.Amount < 0)))
                 .ToList();
             
-            foreach (PowerModel power in powersToDecrement)
+            int decrement = base.DynamicVars["Decrement"].IntValue;
+		    foreach (PowerModel power in powersToDecrement)
             {
-                await PowerCmd.ModifyAmount(choiceContext, power, -base.DynamicVars["Decrement"].BaseValue, player, this);
+                await PowerCmd.ModifyAmount(choiceContext, power, -decrement, player, this);
             }
             foreach (PowerModel power in powersToIncrement)
             {
-                await PowerCmd.ModifyAmount(choiceContext, power, base.DynamicVars["Decrement"].BaseValue, player, this);
+                await PowerCmd.ModifyAmount(choiceContext, power, decrement, player, this);
             }
         }
     }

@@ -13,6 +13,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using WarframeMod.Code.Character;
 using WarframeMod.Code.Extensions;
+using WarframeMod.Code.Powers;
 
 namespace WarframeMod.Code.Cards.Rare;
 

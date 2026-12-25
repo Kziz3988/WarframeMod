@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -18,6 +17,7 @@ public partial class EnergyVampirePower : WarframeModPower
 
 	public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
 
     public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
     {
@@ -29,12 +29,10 @@ public partial class EnergyVampirePower : WarframeModPower
         {
             return;
         }
-        IEnumerable<Creature> players = from c in base.CombatState.GetTeammatesOf(base.Applier)
-			where c != null && c.IsAlive && c.IsPlayer
-			select c;
-		foreach (Creature player in players)
+		if (base.Applier?.Player == null)
 		{
-			await PlayerCmd.GainEnergy(base.Amount, player.Player);
+			return;
 		}
+		await PlayerCmd.GainEnergy(base.Amount, base.Applier.Player);
     }
 }

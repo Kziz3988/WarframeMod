@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using WarframeMod.Code.Cards;
+using WarframeMod.Code.Enchantments;
 
 namespace WarframeMod.Code.Patches;
 
@@ -83,12 +84,21 @@ public static class CardModelPatch
     [HarmonyPatch(nameof(CardModel.OverlayPath), MethodType.Getter)]
     static bool OverlayPathPatch(CardModel __instance, ref string __result)
     {
-        if (__instance is WarframeModCard)
+        if (__instance is WarframeModCard card)
         {
-            WarframeModCard card = __instance as WarframeModCard;
             __result = card.CustomOverlayPath;
             return false;
         }
         return true;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(CardModel.MaxUpgradeLevel), MethodType.Getter)]
+    static void MaxUpgradeLevelPatch(CardModel __instance, ref int __result)
+    {
+        if (__instance.Enchantment is Legendary legendary)
+        {
+            __result += legendary.DynamicVars["Increment"].IntValue;
+        }
     }
 }

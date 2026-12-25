@@ -18,8 +18,9 @@ public static class NeowPatch
     [HarmonyPatch(typeof(Neow), "CurseOptions", MethodType.Getter)]
     static void GetCurseOptionsPatch(Neow __instance, ref IEnumerable<EventOption> __result)
     {
-        var originalOptions = __result;
-        var modifiedOptions = AddRelicOption<Plastids>(__instance, originalOptions);
+        var modifiedOptions = __result;
+        modifiedOptions = AddRelicOption<OrokinCipher>(__instance, modifiedOptions);
+        modifiedOptions = AddRelicOption<Plastids>(__instance, modifiedOptions);
         modifiedOptions = AddRelicOption<RivenSliver>(__instance, modifiedOptions);
         __result = modifiedOptions;
         if (__instance.Owner == null || !__instance.Owner.Character.IsWarframe())
@@ -59,9 +60,29 @@ public static class NeowPatch
     [HarmonyPatch(typeof(Neow), "PositiveOptions", MethodType.Getter)]
     static void GetPositiveOptionsPatch(Neow __instance, ref IEnumerable<EventOption> __result)
     {
-        var originalOptions = __result;
-        var modifiedOptions = AddRelicOption<TemporalDust>(__instance, originalOptions);
+        var modifiedOptions = __result;
+        if (__instance.Owner == null)
+        {
+            modifiedOptions = AddRelicOption<Endo>(__instance, modifiedOptions);
+            modifiedOptions = AddRelicOption<LegendaryCore>(__instance, modifiedOptions);
+        }
+        else if (__instance.Owner.PlayerRng.Rewards.NextBool())
+        {
+            modifiedOptions = AddRelicOption<Endo>(__instance, modifiedOptions);
+        }
+        else
+        {
+            modifiedOptions = AddRelicOption<LegendaryCore>(__instance, modifiedOptions);
+        }
+        modifiedOptions = AddRelicOption<RequiemUltimatum>(__instance, modifiedOptions);
+        modifiedOptions = AddRelicOption<TemporalDust>(__instance, modifiedOptions);
         modifiedOptions = AddRelicOption<VoidTraces>(__instance, modifiedOptions);
+        Vosfor vosfor = (Vosfor)ModelDb.Relic<Vosfor>().ToMutable();
+        if (__instance.Owner != null)
+        {
+            vosfor.SetupForPlayer(__instance.Owner);
+        }
+        modifiedOptions = AddRelicOption(__instance, vosfor, modifiedOptions);
         __result = modifiedOptions;
     }
 
@@ -70,6 +91,14 @@ public static class NeowPatch
     {
         List<EventOption> result = originalOptions.ToList();
         var newOption = __instance.RelicOption<T>();
+        result.Add(newOption);
+        return result;
+    }
+
+    static IEnumerable<EventOption> AddRelicOption(Neow __instance, RelicModel relic, IEnumerable<EventOption> originalOptions)
+    {
+        List<EventOption> result = originalOptions.ToList();
+        var newOption = __instance.RelicOption(relic);
         result.Add(newOption);
         return result;
     }

@@ -14,6 +14,8 @@ public class InfestedMobility() : WarframeModCard(0, CardType.Skill, CardRarity.
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
 		await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.BaseValue, base.Owner);

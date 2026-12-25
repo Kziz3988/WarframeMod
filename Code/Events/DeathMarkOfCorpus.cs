@@ -33,7 +33,7 @@ public sealed class DeathMarkOfCorpus : CustomEventModel
 
     public override bool IsAllowed(IRunState runState)
     {
-        return runState.Players.All(p => p.Creature.CurrentHp >= 50);
+        return runState.Players.All(p => p.Creature.CurrentHp >= 35);
     }
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()

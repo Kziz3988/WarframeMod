@@ -24,7 +24,7 @@ public class Blessing() : WarframeModCard(2, CardType.Skill, CardRarity.Rare, Ta
         IEnumerable<Creature> players = from c in base.CombatState.GetTeammatesOf(base.Owner.Creature)
 			where c != null && c.IsAlive && c.IsPlayer
 			select c;
-		await PowerCmd.Apply<BlessingPower>(new ThrowingPlayerChoiceContext(), players, base.DynamicVars["BlessingPower"].BaseValue, base.Owner.Creature, this);
+		await PowerCmd.Apply<BlessingPower>(choiceContext, players, base.DynamicVars["BlessingPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

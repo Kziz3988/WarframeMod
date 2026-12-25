@@ -36,13 +36,13 @@ public abstract class WarframeModCard(int cost, CardType type, CardRarity rarity
 
     public virtual string CustomOverlayPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.tscn".CardOverlayScenePath();
 
-    public static async Task<T?> CreateInHand<T>(Player owner, ICombatState combatState) 
+    public static async Task<T?> CreateInHand<T>(Player owner, ICombatState combatState, bool isUpgraded = false) 
         where T : WarframeModCard
     {
-        return (await CreateInHand<T>(owner, 1, combatState)).FirstOrDefault();
+        return (await CreateInHand<T>(owner, 1, combatState, isUpgraded)).FirstOrDefault();
     }
 
-    public static async Task<IEnumerable<T>> CreateInHand<T>(Player owner, int count, ICombatState combatState) 
+    public static async Task<IEnumerable<T>> CreateInHand<T>(Player owner, int count, ICombatState combatState, bool isUpgraded = false) 
         where T : WarframeModCard
     {
         if (count == 0 || CombatManager.Instance.IsOverOrEnding)
@@ -50,14 +50,18 @@ public abstract class WarframeModCard(int cost, CardType type, CardRarity rarity
             return [];
         }
         
-        List<T> cards = new List<T>();
+        List<T> cards = [];
         for (int i = 0; i < count; i++)
         {
-            cards.Add(combatState.CreateCard<T>(owner));
+            T card = combatState.CreateCard<T>(owner);
+            if (isUpgraded)
+            {
+                CardCmd.Upgrade(card);
+            }
+            cards.Add(card);
         }
         
-        await CardPileCmd.AddGeneratedCardsToCombat(cards.Cast<CardModel>().ToList(), 
-            PileType.Hand, owner);
+        await CardPileCmd.AddGeneratedCardsToCombat(cards.Cast<CardModel>().ToList(), PileType.Hand, owner);
         return cards;
     }
 

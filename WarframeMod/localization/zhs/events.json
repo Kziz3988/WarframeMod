@@ -93,7 +93,7 @@
     "WARFRAMEMOD-RIVEN_MAKER.pages.KEEP.description": "[sine]“...这是你的新[gold]裂罅[/gold]...”[/sine]",
     "WARFRAMEMOD-RIVEN_MAKER.pages.STOP_HERE.description": "你带着崭新的[gold]裂罅[/gold]，告别了这名神秘的女子。",
     "WARFRAMEMOD-RIVEN_MAKER.pages.ALL.options.CYCLE.title": "循环",
-    "WARFRAMEMOD-RIVEN_MAKER.pages.ALL.options.CYCLE.description": "失去[red]{Damage}[/red]点生命。选择你的[gold]牌组[/gold]中的一张[gold]裂罅[/gold]，并重新生成它的属性。",
+    "WARFRAMEMOD-RIVEN_MAKER.pages.ALL.options.CYCLE.description": "失去[red]{Damage}[/red]点生命。从你的[gold]牌组[/gold]中的选择一张[gold]裂罅[/gold]，重新生成它的属性。",
     "WARFRAMEMOD-RIVEN_MAKER.pages.ALL.options.STOP_HERE.title": "就此收手",
     "WARFRAMEMOD-RIVEN_MAKER.pages.ALL.options.STOP_HERE.description": "你对[gold]裂罅[/gold]的属性感到满意。",
     "WARFRAMEMOD-RIVEN_MAKER.pages.ALL.options.KEEP_NEW_VERSION.title": "接受新属性",

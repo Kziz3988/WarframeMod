@@ -46,7 +46,7 @@ public sealed class TurbulencePower : WarframeModPower
         locString.Add("DisplayAmount", DisplayAmount);
         locString.Add("Decrement", Decrement);
         locString.Add("OwnerName", base.Owner.Name);
-        locString.Add("OnPlayer", LocalContext.IsMe(base.Owner));
+        locString.Add("OwnerIsMe", LocalContext.IsMe(base.Owner));
 		DynamicVars.AddTo(locString);
 		stringBuilder.Append(locString.GetFormattedText());
 		return new HoverTip(this, stringBuilder.ToString(), true);

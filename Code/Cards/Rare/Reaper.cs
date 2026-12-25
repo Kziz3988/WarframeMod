@@ -16,7 +16,7 @@ public class Reaper() : WarframeModCard(1, CardType.Skill, CardRarity.Rare, Targ
         HoverTipFactory.FromPower<DeathsHarvestPower>()
     ];
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-		new PowerVar<ReaperPower>(10m)
+		new PowerVar<ReaperPower>(15m)
 	];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

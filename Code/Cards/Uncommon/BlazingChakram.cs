@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,24 +28,16 @@ public class BlazingChakram() : WarframeModCard(3, CardType.Attack, CardRarity.U
 	];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-		bool flag = false;
-		foreach (Creature hittableEnemy in base.CombatState.HittableEnemies)
-		{
-			if ((await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(hittableEnemy)
-			.WithHitFx("vfx/vfx_attack_slash")
-			.Execute(choiceContext)).Results.SelectMany((List<DamageResult> r) => r).Any((DamageResult r) => r.WasTargetKilled))
-			{
-				if (!flag) {
-					await PlayerCmd.GainEnergy(base.DynamicVars.Energy.IntValue, base.Owner);
-				}
-				if (!base.IsUpgraded)
-				{
-					flag = true;
-				}
-			}
-			await PowerCmd.Apply<HeatPower>(choiceContext, hittableEnemy, base.DynamicVars["HeatPower"].BaseValue, base.Owner.Creature, this);
-		}
-
+        AttackCommand attack = await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay)
+            .TargetingAllOpponents(base.CombatState!)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);
+        IEnumerable<DamageResult> results = attack.Results.SelectMany(r => r);
+		IEnumerable<Creature> hitTargets = results.Select(r => r.OriginalTarget).Distinct();
+        int killCount = results.Where(r => r.WasTargetKilled).Select(r => r.OriginalTarget).Distinct().Count();
+        int energyCount = base.IsUpgraded ? killCount : (killCount > 0 ? 1 : 0);
+        await PlayerCmd.GainEnergy(base.DynamicVars.Energy.IntValue * energyCount, base.Owner);
+        await PowerCmd.Apply<HeatPower>(choiceContext, hitTargets, base.DynamicVars["HeatPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

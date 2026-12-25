@@ -9,7 +9,7 @@ using WarframeMod.Code.Powers.Buff;
 
 namespace WarframeMod.Code.Cards.Rare;
 
-public class WilOWisp() : WarframeModCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class WilOWisp() : WarframeModCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<InvisiblePower>()];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WilOWispPower>(1m)];
@@ -20,6 +20,6 @@ public class WilOWisp() : WarframeModCard(2, CardType.Power, CardRarity.Rare, Ta
 
     protected override void OnUpgrade()
     {
-        base.EnergyCost.UpgradeBy(-1);
+        base.DynamicVars["WilOWispPower"].UpgradeValueBy(1m);
     }
 }

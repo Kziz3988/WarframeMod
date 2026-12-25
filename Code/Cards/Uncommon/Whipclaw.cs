@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace WarframeMod.Code.Cards.Common;
+namespace WarframeMod.Code.Cards.Uncommon;
 
 public class Whipclaw() : WarframeModCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {

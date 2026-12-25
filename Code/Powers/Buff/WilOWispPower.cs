@@ -23,7 +23,7 @@ public sealed class WilOWispPower : WarframeModPower
 		if (base.Owner.Player != null && !(amount <= 0m) && power.Owner == base.Owner && power is InvisiblePower)
 		{
 			Flash();
-			await CardPileCmd.Draw(choiceContext, amount * base.Amount, base.Owner.Player);
+			await CardPileCmd.Draw(choiceContext, base.Amount, base.Owner.Player);
 		}
 	}
 }

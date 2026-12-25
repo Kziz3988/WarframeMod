@@ -38,6 +38,7 @@ public class Eclipse() : WarframeModCard(0, CardType.Skill, CardRarity.Common, T
 
     protected override void OnUpgrade()
     {
-		AddKeyword(CardKeyword.Retain);
+		base.DynamicVars["WeakPower"].UpgradeValueBy(1m);
+		base.DynamicVars["VulnerablePower"].UpgradeValueBy(1m);
     }
 }

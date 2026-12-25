@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 
@@ -36,5 +38,17 @@ public static class PowerModelPatch
             return false;
         }
         return true;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch("AddDumbVariablesToDescription")]
+    private static void AddDumbVariablesToDescriptionPatch(PowerModel __instance, LocString description)
+    {
+        if (!__instance.IsMutable)
+        {
+            return;
+        }
+        description.Add("ApplierIsMe", LocalContext.IsMe(__instance.Applier));
+        description.Add("OwnerIsMe", LocalContext.IsMe(__instance.Owner));
     }
 }

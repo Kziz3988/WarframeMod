@@ -21,7 +21,7 @@ public class Immolation() : WarframeModCard(0, CardType.Attack, CardRarity.Uncom
         HoverTipFactory.ForEnergy(this)
     ];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10m, ValueProp.Move),
+        new DamageVar(12m, ValueProp.Move),
         new PowerVar<HeatPower>(3m),
         new EnergyVar("CostIncrement", 2),
         new EnergyVar("CostDecrement", 3)
@@ -48,7 +48,7 @@ public class Immolation() : WarframeModCard(0, CardType.Attack, CardRarity.Uncom
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(3m);
+        base.DynamicVars.Damage.UpgradeValueBy(4m);
         base.DynamicVars["HeatPower"].UpgradeValueBy(1m);
     }
 }

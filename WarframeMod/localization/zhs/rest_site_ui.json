@@ -1,4 +1,7 @@
 {
+    "OPTION_WARFRAMEMOD-CYCLE.name": "循环",
+    "OPTION_WARFRAMEMOD-CYCLE.description": "失去[red]{Damage}[/red]点生命。从你的[gold]牌组[/gold]中选择一张[gold]裂罅[/gold]，重新生成它的属性。",
+    "OPTION_WARFRAMEMOD-CYCLE.descriptionDisabled": "[red]你的[gold]牌组[/gold]中至少需要有[blue]1[/blue]张[gold]裂罅[/gold]。[/red]",
     "OPTION_WARFRAMEMOD-INCUBATE.name": "孵化",
     "OPTION_WARFRAMEMOD-INCUBATE.description": "孵化你的[green]库狛蛋[/green]。"
 }

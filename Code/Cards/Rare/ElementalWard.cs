@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using WarframeMod.Code.Extensions;
+using WarframeMod.Code.Powers;
 using WarframeMod.Code.Powers.Buff;
 
 namespace WarframeMod.Code.Cards.Rare;
@@ -18,7 +18,7 @@ public class ElementalWard() : WarframeModCard(1, CardType.Power, CardRarity.Rar
     ];
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-		new PowerVar<ElementalWardPower>(1m)
+		new PowerVar<ElementalWardPower>(2m)
 	];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -27,6 +27,6 @@ public class ElementalWard() : WarframeModCard(1, CardType.Power, CardRarity.Rar
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["ElementalWardPower"].UpgradeValueBy(1m);
+        AddKeyword(CardKeyword.Innate);
     }
 }

@@ -20,8 +20,8 @@ public class InfernoComet() : WarframeModCard(0, CardType.Attack, CardRarity.Unc
         HoverTipFactory.ForEnergy(this)
     ];
 	protected override IEnumerable<DynamicVar> CanonicalVars => [
-		new DamageVar(6m, ValueProp.Move),
-        new PowerVar<HeatPower>(3)
+		new DamageVar(8m, ValueProp.Move),
+        new PowerVar<HeatPower>(4)
 	];
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

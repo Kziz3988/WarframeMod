@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
@@ -30,6 +31,7 @@ public class PrismaticCrystal() : WarframeModCard(1, CardType.Skill, CardRarity.
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await PowerCmd.Apply<ColdPower>(choiceContext, cardPlay.Target, base.DynamicVars["ColdPower"].BaseValue, base.Owner.Creature, this);
         await PowerCmd.Apply<ElectricityPower>(choiceContext, cardPlay.Target, base.DynamicVars["ElectricityPower"].BaseValue, base.Owner.Creature, this);
 		await PowerCmd.Apply<HeatPower>(choiceContext, cardPlay.Target, base.DynamicVars["HeatPower"].BaseValue, base.Owner.Creature, this);
