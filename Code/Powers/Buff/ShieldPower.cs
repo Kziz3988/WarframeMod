@@ -75,6 +75,11 @@ public sealed class ShieldPower : WarframeModPower
     public event Action<ShieldPower, ShieldData, ShieldData>? OnShieldChanged;
     public event Action<ShieldPower, int, Creature?, CardModel?>? OnShieldDamaged;
 
+    private readonly record struct PendingShieldLoss(int Absorbed, Creature? Dealer, CardModel? CardSource);
+    private readonly Stack<PendingShieldLoss> _pendingShieldLosses = new();
+    private int _dryRunPushCount;
+    private bool _expectingRealPass;
+
     public static async Task ApplyShield(Creature target, int total, int capacity, int recharge, Creature? applier, CardModel? cardSource, bool allowNull = true)
     {
         ShieldPower? shield = target.GetPower<ShieldPower>();
@@ -117,12 +122,13 @@ public sealed class ShieldPower : WarframeModPower
 
     public void DamageShield(int amount, Creature? applier = null, CardModel? cardSource = null)
     {
-        if (amount > 0 && TotalShield > 0)
+        int actual = Math.Min(Math.Max(0, amount), TotalShield);
+        if (actual > 0)
         {
             Flash();
         }
         ModifyShield(-amount, 0, 0);
-        OnShieldDamaged?.Invoke(this, amount, applier, cardSource);
+        OnShieldDamaged?.Invoke(this, actual, applier, cardSource);
     }
 
     public void RechargeShield()
@@ -166,23 +172,67 @@ public sealed class ShieldPower : WarframeModPower
 
     public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
-        if (target!= base.Owner || TotalShield <= 0 || props.HasFlag(ValueProp.Unblockable))
+        bool isRealPass = false;
+        if (timing == DamagePreviewTiming.None)
+        {
+            isRealPass = _expectingRealPass;
+            _expectingRealPass = false;
+        }
+
+        if (target != base.Owner || TotalShield <= 0 || amount <= 0m || props.HasFlag(ValueProp.Unblockable))
         {
             return amount;
         }
-        if (amount > TotalShield)
+
+        int truncatedAmount = (int)Math.Min(decimal.Truncate(amount), int.MaxValue);
+        int absorbed = Math.Min(TotalShield, truncatedAmount);
+        if (absorbed <= 0)
         {
-            int totalShield = TotalShield;
-            ModifyShield(-TotalShield, 0, 0);
-            OnShieldDamaged?.Invoke(this, totalShield, dealer, cardSource);
-            return amount - totalShield;
+            return amount;
         }
-        else
+
+        if (timing == DamagePreviewTiming.None)
         {
-            ModifyShield(-(int)amount, 0, 0);
-            OnShieldDamaged?.Invoke(this, (int)amount, dealer, cardSource);
-            return 0;
+            _pendingShieldLosses.Push(new PendingShieldLoss(absorbed, dealer, cardSource));
+            if (!isRealPass)
+            {
+                _dryRunPushCount++;
+            }
         }
+        return amount - absorbed;
+    }
+
+    public override Task BeforeDamageReceived(PlayerChoiceContext choiceContext, Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        for (int i = 0; i < _dryRunPushCount && _pendingShieldLosses.Count > 0; i++)
+        {
+            _pendingShieldLosses.Pop();
+        }
+        _dryRunPushCount = 0;
+        _expectingRealPass = true;
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterModifyingHpLostAfterOsty()
+    {
+        if (_pendingShieldLosses.Count == 0)
+        {
+            return Task.CompletedTask;
+        }
+
+        PendingShieldLoss pending = _pendingShieldLosses.Pop();
+        ModifyShield(-pending.Absorbed, 0, 0);
+        Flash();
+        OnShieldDamaged?.Invoke(this, pending.Absorbed, pending.Dealer, pending.CardSource);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        _pendingShieldLosses.Clear();
+        _dryRunPushCount = 0;
+        _expectingRealPass = false;
+        return Task.CompletedTask;
     }
 
     public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
